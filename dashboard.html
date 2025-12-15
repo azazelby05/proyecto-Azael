@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AutoGestión Pro</title>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #bfdbfe;
+            --accent-color: #1e293b;
+            --text-primary: #000000;
+            --text-secondary: #1e293b;
+            --bg-light: #f0f9ff;
+        }
+        
+        .dark {
+            --primary-color: #3b82f6;
+            --secondary-color: #1e3a8a;
+            --accent-color: #60a5fa;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-light: #111827;
+        }
+    }
+    
+    @layer base {
+        .dark body {
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+        }
+        
+        .dark .card {
+            background-color: #1f2937;
+        }
+        
+        .dark .input-field {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: var(--text-primary);
+        }
+    }
+    @layer components {
+        .btn-primary {
+            @apply px-6 py-3 bg-[var(--primary-color)] text-white rounded-lg font-medium hover:bg-[var(--accent-color)] hover:scale-105 hover:shadow-lg active:scale-95 transition-all duration-200;
+        }
+        .card {
+            @apply bg-white rounded-xl shadow-sm p-6;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/DashboardHeader.js"></script>
+    <script type="text/babel" src="components/DashboardStats.js"></script>
+    <script type="text/babel" src="components/VehicleList.js"></script>
+    <script type="text/babel" src="dashboard-app.js"></script>
+</body>
+</html>
